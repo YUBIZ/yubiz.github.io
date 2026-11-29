@@ -20,18 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 20
-          cache: npm
+      - uses: cachix/install-nix-action@v32
 
-      - run: npm ci
-
-      - run: npm run build
+      # The site is the flake's package: built offline in the Nix sandbox from the locked
+      # dependencies, identical to a local `nix build`
+      - run: nix build
 
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: out
+          path: result
 
   deploy:
     needs: build
