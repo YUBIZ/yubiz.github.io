@@ -6,7 +6,7 @@
     "dev": "tsx scripts/prebuild.ts && next dev",
     "build": "tsx scripts/prebuild.ts && next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "oxlint",
     "format": "prettier --write ."
   },
   "dependencies": {
@@ -15,7 +15,7 @@
     "highlight.js": "^11.12.0",
     "lucide-react": "^1.52.0",
     "mdast-util-to-string": "^4.0.0",
-    "next": "^16.4.0",
+    "next": "^16.4.6",
     "prettier": "^3.9.9",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -35,15 +35,9 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "^16.4.0",
+    "oxlint": "^1.95.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
-    "typescript": "^7"
-  },
-  "allowScripts": {
-    "sharp@0.34.5": true,
-    "unrs-resolver@1.12.2": true,
-    "esbuild@0.28.2": true
+    "typescript": "^7.0.2"
   }
 }

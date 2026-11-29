@@ -138,8 +138,8 @@ posts/개발/next-static-blog.md
 설정 변경은 빌드 전에 자동으로 반영됩니다.
 
 ```bash
-npm run dev
-npm run build
+pnpm dev
+pnpm build
 ```
 
 `src/config/blogConfig.ts`, `public/ads.txt`는 `blog-config.yaml`에서 자동 생성되므로 직접 수정하지 않습니다.
