@@ -10,21 +10,25 @@ permissions:
   pages: write
   id-token: write
 
+# a running deployment finishes; a newer one waits for it
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - uses: cachix/install-nix-action@v32
+        with:
+          # fetching nixpkgs from GitHub without a token is rate limited
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
       # The site is the flake's package: built offline in the Nix sandbox from the locked
       # dependencies, identical to a local `nix build`
-      - run: nix build
+      - run: nix build --print-build-logs
 
       - uses: actions/upload-pages-artifact@v5
         with:
