@@ -4,14 +4,17 @@ import { Post } from "../types/blog";
 import { parseMarkdown } from "./markdown";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
+import remarkGfm from "remark-gfm";
 import { visit } from "unist-util-visit";
 import { toString } from "mdast-util-to-string";
 
 const POSTS_DIR = path.join(process.cwd(), "posts");
 
 function createExcerpt(InContent: string): string {
+  // GFM, as for rendering: without it tables are paragraphs and show up as `| --- |` text
   const tree = unified()
     .use(remarkParse)
+    .use(remarkGfm)
     .parse(InContent.replace(/\\\r?\n/g, " "));
   const paragraphs: string[] = [];
 
