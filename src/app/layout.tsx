@@ -86,16 +86,16 @@ export default function RootLayout({
             `,
           }}
         />
-      </head>
-      <body className="min-h-full">
         {/* Google AdSense (광고 활성화 시에만 로드) */}
         {bAdsEnabled && (
-          <script
-            async
+          <Script
+            strategy="beforeInteractive"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${blogConfig.ads.adsenseId}`}
             crossOrigin="anonymous"
           />
         )}
+      </head>
+      <body className="min-h-full">
         {/* Google Analytics (분석 활성화 시에만 로드) */}
         {bAnalyticsEnabled && (
           <>

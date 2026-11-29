@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-zinc-200 py-6 dark:border-zinc-800">
       <p className="text-center text-xs text-zinc-400 dark:text-zinc-500 select-none">
-        © {new Date().getFullYear()} {blogConfig.author}.{" "}
+        © {process.env.BUILD_YEAR} {blogConfig.author}.{" "}
         {blogConfig.text.footerRights}
       </p>
     </footer>

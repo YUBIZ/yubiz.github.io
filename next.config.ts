@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const isProduction = process.env.NODE_ENV === "production";
 
+// The year of the source (SOURCE_DATE_EPOCH, the commit time in the Nix build), so that the
+// same source builds the same site; the current year otherwise.
+const sourceDate = process.env.SOURCE_DATE_EPOCH
+  ? new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000)
+  : new Date();
+
 const nextConfig: NextConfig = {
   ...(isProduction
     ? {
@@ -14,8 +20,14 @@ const nextConfig: NextConfig = {
         trailingSlash: true,
       }
     : {}),
+  // A build ID from the source, so that the same source builds the same site; Next.js picks a
+  // random one otherwise.
+  generateBuildId: async () => process.env.NEXT_BUILD_ID ?? null,
   images: {
     unoptimized: true,
+  },
+  env: {
+    BUILD_YEAR: String(sourceDate.getUTCFullYear()),
   },
 };
 
