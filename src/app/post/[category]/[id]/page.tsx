@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import React from "react";
 import PostDetailView from "../../../../components/PostDetailView";
 import { getPosts, getPostById } from "../../../../lib/postDb";
+import { getPostPath } from "../../../../lib/siteUrl";
 import { notFound } from "next/navigation";
 
 export const dynamicParams = false;
@@ -33,6 +34,7 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: { canonical: getPostPath(post.id) },
     openGraph: {
       title: post.title,
       description: post.excerpt,

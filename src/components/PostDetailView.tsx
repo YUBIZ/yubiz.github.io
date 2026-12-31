@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
+import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useBlog } from "../context/BlogContext";
 import { getHeadings } from "../lib/markdownToc";
+import { POSTS_PATH } from "../lib/siteUrl";
 import { Post } from "../types/blog";
 import { blogConfig } from "../config/blogConfig";
 import Ad from "./Ad";
@@ -17,7 +19,7 @@ interface PostDetailViewProps {
 }
 
 export default function PostDetailView({ post: InPost }: PostDetailViewProps) {
-  const { setView, setSelectedCategory } = useBlog();
+  const { setSelectedCategory } = useBlog();
   const [selectedImage, setSelectedImage] = useState<{
     src: string;
     alt: string;
@@ -37,24 +39,22 @@ export default function PostDetailView({ post: InPost }: PostDetailViewProps) {
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8 sm:py-10 animate-fade-in">
       <div className="flex flex-col lg:flex-row gap-8">
         <article className="flex-1 min-w-0 max-w-2xl">
-          <button
-            onClick={() => setView("posts")}
-            className="mb-8 flex items-center gap-1 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50 transition-colors cursor-pointer"
+          <Link
+            href={POSTS_PATH}
+            className="mb-8 flex w-fit items-center gap-1 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50 transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             {blogConfig.text.backToPosts}
-          </button>
+          </Link>
 
           <header className="mb-10 pb-8 border-b border-zinc-200 dark:border-zinc-800">
-            <button
-              onClick={() => {
-                setSelectedCategory(InPost.category);
-                setView("posts");
-              }}
-              className="text-xs font-medium uppercase tracking-widest text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50 transition-colors cursor-pointer"
+            <Link
+              href={POSTS_PATH}
+              onClick={() => setSelectedCategory(InPost.category)}
+              className="inline-block text-xs font-medium uppercase tracking-widest text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50 transition-colors"
             >
               {InPost.category}
-            </button>
+            </Link>
             <h1 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
               {InPost.title}
             </h1>
@@ -82,13 +82,13 @@ export default function PostDetailView({ post: InPost }: PostDetailViewProps) {
           <Ad slot={blogConfig.ads.slotPostDetail} />
 
           <div className="mt-12 pt-6 border-t border-zinc-200 dark:border-zinc-800">
-            <button
-              onClick={() => setView("posts")}
-              className="flex items-center gap-1 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50 transition-colors cursor-pointer"
+            <Link
+              href={POSTS_PATH}
+              className="flex w-fit items-center gap-1 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50 transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               {blogConfig.text.backToPosts}
-            </button>
+            </Link>
           </div>
         </article>
 

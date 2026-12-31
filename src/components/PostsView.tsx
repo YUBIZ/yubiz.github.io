@@ -26,7 +26,6 @@ export default function PostsView({ posts }: PostsViewProps) {
     setSelectedCategory,
     selectedTags,
     setSelectedTags,
-    setView,
   } = useBlog();
 
   const [sortBy, setSortBy] = useState<SortBy>("newest");
@@ -223,7 +222,7 @@ export default function PostsView({ posts }: PostsViewProps) {
       {sortedAndFilteredPosts.length > 0 ? (
         sortedAndFilteredPosts.map((post, index) => (
           <React.Fragment key={post.id}>
-            <PostCard post={post} onClick={() => setView("post", post.id)} />
+            <PostCard post={post} />
             {index === 2 && <Ad slot={blogConfig.ads.slotPostsList} />}
           </React.Fragment>
         ))

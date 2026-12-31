@@ -8,6 +8,3 @@ export interface Post {
   tags: string[];
   createdAt: string;
 }
-
-/// @brief 블로그의 라우팅 뷰 타입입니다.
-export type ViewType = "home" | "posts" | "post";

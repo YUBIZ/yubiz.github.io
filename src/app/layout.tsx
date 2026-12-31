@@ -4,9 +4,11 @@ import "./globals.css";
 import { BlogProvider } from "../context/BlogContext";
 import BlogAppShell from "../components/BlogAppShell";
 import { blogConfig } from "../config/blogConfig";
+import { SITE_URL } from "../lib/siteUrl";
 
 /// @brief 루트 레이아웃 메타데이터입니다.
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: blogConfig.title,
     template: `%s - ${blogConfig.name}`,
